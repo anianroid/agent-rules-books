@@ -63,6 +63,30 @@ Metrics:
 | [Working Effectively with Legacy Code](working-effectively-with-legacy-code/) | [full](working-effectively-with-legacy-code/working-effectively-with-legacy-code.md) | 371 | 193 | 13817 B | [mini](working-effectively-with-legacy-code/working-effectively-with-legacy-code.mini.md) | 50 | 32 | 5707 B | [nano](working-effectively-with-legacy-code/working-effectively-with-legacy-code.nano.md) | 35 | 17 | 1792 B |
 | [Refactoring.Guru](refactoring-guru/) | [full](refactoring-guru/refactoring-guru.md) | 765 | 478 | 62561 B | [mini](refactoring-guru/refactoring-guru.mini.md) | 64 | 46 | 6287 B | [nano](refactoring-guru/refactoring-guru.nano.md) | 41 | 23 | 2593 B |
 
+## Install as Skills
+
+The [skills/](skills/) directory ships one ready-to-install skill per book. Each `SKILL.md` body is the matching `mini` rule set, and each `reference.md` is the matching `full` rule set.
+
+Install one skill into Claude Code:
+
+```sh
+cp -r skills/refactoring .claude/skills/
+cp -r skills/refactoring ~/.claude/skills/
+```
+
+Use the first command for a project skill and the second command for a user skill.
+
+Install one skill into Codex:
+
+```sh
+cp -r skills/refactoring .agents/skills/
+cp -r skills/refactoring ~/.agents/skills/
+```
+
+Use the first command for a project skill and the second command for a user skill.
+
+Skills are generated from the rule files by [scripts/build-skills.sh](scripts/build-skills.sh), so they never drift from the `mini` and `full` versions.
+
 ## Books List
 
 ### [A Philosophy of Software Design](https://www.goodreads.com/book/show/39996759-a-philosophy-of-software-design)
@@ -193,7 +217,7 @@ AGENTS.md is a Markdown file used to give coding agents project-specific instruc
 
 ### Can I use these as Claude Code rules or skills?
 
-Yes. You can copy selected rule sets into `CLAUDE.md` as project memory or turn a focused `mini` rule set into a Claude Code skill.
+Yes. You can copy selected rule sets into `CLAUDE.md` as project memory, or install the shipped book skills from [skills/](skills/) into `.claude/skills/` or `~/.claude/skills/`. The skills already use the focused `mini` rule set as `SKILL.md` and the full rule set as `reference.md`.
 
 ### Can I use these as Cursor rules?
 
